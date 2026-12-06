@@ -6,9 +6,32 @@ package first.robot.subsystems;
 
 import org.wpilib.command2.SubsystemBase;
 
+import com.reduxrobotics.canandmag.Canandmag;
+
 public class Encoder extends SubsystemBase {
+  Canandmag encoder = new Canandmag(1);
+
   /** Creates a new Encoder. */
-  public Encoder() {}
+  public Encoder() 
+  {
+    
+  }
+  public double getRotations() 
+  {
+    return encoder.getAbsPosition();
+  }
+
+  public double getDegrees() 
+  {
+    return getRotations()*360.0;
+  }
+
+  public double getRadians() 
+  {
+    return getRotations()* (Math.PI *2);
+  }
+
+
 
   @Override
   public void periodic() {

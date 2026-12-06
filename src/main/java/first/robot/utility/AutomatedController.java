@@ -24,6 +24,7 @@ public class AutomatedController {
     public final Selectable<Runnable> selector = new Selectable<Runnable>();
 
     public int mode = 0;
+    // public GenericHID rumble = new GenericHID(0);
     public GenericHID rumble = new GenericHID(0);
 
     IO io;

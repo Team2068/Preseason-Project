@@ -17,14 +17,23 @@ import org.wpilib.hardware.power.PowerDistribution.ModuleType;
 // import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import org.wpilib.telemetry.Telemetry;
 
+import first.robot.subsystems.Intake;
+import first.robot.subsystems.Shooter;
+import first.robot.swerve.Swerve;
+
 // import edu.wpi.first.wpilibj2.command.*;
 import org.wpilib.command2.*;
 
 public class IO extends SubsystemBase {
-        public final PowerDistribution pdp = new PowerDistribution(1, ModuleType.kRev);
+        public final Swerve chassis = new Swerve();
+        public final Shooter shooter = new Shooter();
+        public final Intake intake = new Intake();
+
+        // public final PowerDistribution pdp = new PowerDistribution(1, ModuleType.kRev);
+        public final PowerDistribution pdp = new PowerDistribution(null, 1, ModuleType.REV);
         
         public IO() {
-           DriverStation.silenceJoystickConnectionWarning(true);
+           // DriverStation.silenceJoystickConnectionWarning(true);
         }
 
         @Override
